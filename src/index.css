@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#0a0a0a] text-white font-sans antialiased min-h-screen flex flex-col;
+}
+
+#root {
+  @apply min-h-screen flex flex-col;
+}
+
+@layer components {
+  /* الزرار البرتقالي الأساسي */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-white
+      bg-linear-to-l from-orange-500 to-orange-600 shadow-lg shadow-orange-500/25
+      hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  /* الزرار الشفاف بإطار */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-white
+      border border-[#333] hover:border-orange-500/50 hover:bg-white/5 transition-all duration-300;
+  }
+
+  /* البادج الصغيرة اللي فوق العناوين */
+  .section-badge {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium
+      text-orange-400 bg-orange-500/10 border border-orange-500/30;
+  }
+
+  /* النص المتدرج (فن / مقالاتنا / الإعلام والإلهام) */
+  .text-gradient {
+    @apply bg-linear-to-l from-amber-400 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  /* الكارت الغامق */
+  .card {
+    @apply bg-[#141414] border border-[#232323] rounded-2xl;
+  }
+
+  /* خلفية المربعات الخفيفة */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
