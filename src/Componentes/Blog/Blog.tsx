@@ -29,7 +29,6 @@ export default function Blog() {
   });
 
   // الصفحات
-  const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   return (
